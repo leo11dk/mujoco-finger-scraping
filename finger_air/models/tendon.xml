@@ -1,0 +1,124 @@
+<mujoco model="Finger | 1M tendon">
+  <compiler angle="degree" meshdir="../../assets" inertiafromgeom="false" />
+  <option timestep="0.0005" integrator="implicitfast" gravity="0 0 -9.81" />
+  <statistic center="0.005 0 0.138" extent=".205" />
+  <visual>
+    <global offwidth="1440" offheight="1080" elevation="-7" azimuth="90" fovy="29" />
+    <quality offsamples="4" numslices="48" />
+    <headlight ambient=".44 .45 .49" diffuse=".37 .36 .36" specular=".21 .22 .22" />
+    <map znear=".01" zfar="9" />
+  </visual>
+  <default>
+    <geom contype="0" conaffinity="0" mass="0" />
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" width="256" height="1536" rgb1=".074 .129 .20" rgb2=".022 .048 .09" />
+    <material name="mount" rgba=".19 .29 .40 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="gunmetal" rgba=".28 .39 .50 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="pad" rgba=".17 .34 .46 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="link" rgba=".62 .72 .84 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="steel" rgba=".58 .70 .77 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="dark" rgba=".054 .094 .16 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="guide" rgba=".18 .49 .56 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="cable" rgba="1 .36 .045 1" shininess="0.38" specular="0.32" emission="0.45" />
+    <material name="gold" rgba=".94 .59 .15 1" shininess="0.38" specular="0.32" emission="0.045" />
+    <material name="J1" rgba=".055 .84 .72 1" shininess="0.38" specular="0.32" emission="0.16" />
+    <material name="J2" rgba=".18 .55 1 1" shininess="0.38" specular="0.32" emission="0.16" />
+    <material name="J3" rgba=".76 .50 1 1" shininess="0.38" specular="0.32" emission="0.16" />
+    <mesh name="mount" file="mount.stl" scale=".001 .001 .001" />
+    <mesh name="clevis" file="clevis.stl" scale=".001 .001 .001" />
+    <mesh name="motor" file="motor.stl" scale=".001 .001 .001" />
+    <mesh name="reel" file="reel.stl" scale=".001 .001 .001" />
+    <mesh name="feed" file="feed.stl" scale=".001 .001 .001" />
+    <mesh name="L1" file="L1.stl" scale=".001 .001 .001" />
+    <mesh name="pivot" file="pivot.stl" scale=".001 .001 .001" />
+    <mesh name="seat1" file="seat1.stl" scale=".001 .001 .001" />
+    <mesh name="cap1" file="cap1.stl" scale=".001 .001 .001" />
+    <mesh name="L2" file="L2.stl" scale=".001 .001 .001" />
+    <mesh name="seat2" file="seat2.stl" scale=".001 .001 .001" />
+    <mesh name="cap2" file="cap2.stl" scale=".001 .001 .001" />
+    <mesh name="L3" file="L3.stl" scale=".001 .001 .001" />
+    <mesh name="seat3" file="seat3.stl" scale=".001 .001 .001" />
+    <mesh name="cap3" file="cap3.stl" scale=".001 .001 .001" />
+    <mesh name="pad" file="pad.stl" scale=".001 .001 .001" />
+  </asset>
+  <worldbody>
+    <light pos="-0.09 -0.15 0.37" dir=".42 .6 -1" castshadow="false" diffuse=".59 .56 .53" specular=".27 .27 .26" />
+    <light pos="0.095 0.11 0.235" dir="-.3 -1 -.6" castshadow="false" diffuse=".28 .38 .52" specular=".23 .24 .26" />
+    <camera name="profile" pos="0.04 -0.4 0.171" xyaxes=".99619 .08716 0  -.00695 .0795 .9968" fovy="23.75" />
+    <body name="fixed_base" pos="0 0 0.16">
+      <geom type="mesh" mesh="mount" material="mount" group="2" />
+      <geom type="mesh" mesh="clevis" material="gunmetal" group="0" />
+      <geom type="mesh" mesh="motor" material="gunmetal" group="2" />
+      <geom type="mesh" mesh="reel" material="gold" group="2" />
+      <geom type="mesh" mesh="feed" material="steel" group="0" />
+      <site name="reel_tangent" pos="-0.069 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+      <site name="outlet" pos="-0.048 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+      <site name="in1" pos="-0.0095 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+      <body name="link1" pos="0 0 0">
+        <joint name="J1" type="hinge" axis="0 1 0" limited="true" range="0 75" solreflimit=".003 1" solimplimit=".98 .999 .001" damping="0.006" stiffness="0.18" springref="0" />
+        <inertial mass="0.025" pos="0.0225 0 0" diaginertia="8.634166666667e-07 4.480083333333e-06 4.820833333333e-06" />
+        <geom type="mesh" mesh="L1" material="link" group="0" />
+        <geom type="mesh" mesh="pivot" material="dark" group="0" />
+        <geom type="cylinder" material="J1" pos="0 -0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+        <geom type="cylinder" material="dark" pos="0 -0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+        <geom type="cylinder" material="J1" pos="0 0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+        <geom type="cylinder" material="dark" pos="0 0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+        <geom type="mesh" mesh="seat1" material="guide" group="0" />
+        <geom type="mesh" mesh="cap1" material="steel" group="0" />
+        <site name="out1" pos="0.0095 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+        <site name="S1_PASS" pos="0.0225 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+        <site name="in2" pos="0.0355 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+        <body name="link2" pos="0.045 0 0">
+          <joint name="J2" type="hinge" axis="0 1 0" limited="true" range="0 75" solreflimit=".003 1" solimplimit=".98 .999 .001" damping="0.004" stiffness="0.18" springref="0" />
+          <inertial mass="0.018000000000000002" pos="0.015 0 0" diaginertia="6.2166e-07 1.53816e-06 1.7835e-06" />
+          <geom type="mesh" mesh="L2" material="link" group="0" />
+          <geom type="mesh" mesh="pivot" material="dark" group="0" />
+          <geom type="cylinder" material="J2" pos="0 -0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+          <geom type="cylinder" material="dark" pos="0 -0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+          <geom type="cylinder" material="J2" pos="0 0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+          <geom type="cylinder" material="dark" pos="0 0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+          <geom type="mesh" mesh="seat2" material="guide" group="0" />
+          <geom type="mesh" mesh="cap2" material="steel" group="0" />
+          <site name="out2" pos="0.0095 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+          <site name="S2_PASS" pos="0.015 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+          <site name="in3" pos="0.0205 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+          <body name="link3" pos="0.03 0 0">
+            <joint name="J3" type="hinge" axis="0 1 0" limited="true" range="0 75" solreflimit=".003 1" solimplimit=".98 .999 .001" damping="0.0025" stiffness="0.18" springref="0" />
+            <inertial mass="0.012" pos="0.0125 0 0" diaginertia="4.1444e-07 7.5044e-07 9.14e-07" />
+            <geom type="mesh" mesh="L3" material="link" group="0" />
+            <geom type="mesh" mesh="pivot" material="dark" group="0" />
+            <geom type="cylinder" material="J3" pos="0 -0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+            <geom type="cylinder" material="dark" pos="0 -0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+            <geom type="cylinder" material="J3" pos="0 0.00857 0" size="0.00455 6.5e-05" euler="90 0 0" />
+            <geom type="cylinder" material="dark" pos="0 0.00868 0" size="0.00328 5.5e-05" euler="90 0 0" />
+            <geom type="mesh" mesh="seat3" material="gold" group="0" />
+            <geom type="mesh" mesh="cap3" material="steel" group="0" />
+            <site name="out3" pos="0.0095 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+            <site name="anchor" pos="0.01555 0 -0.0095" size="0.00012" rgba="0 0 0 0" />
+            <geom type="mesh" mesh="pad" material="pad" group="0" />
+            <site name="tip" pos="0.025 0 0" size="0.00015" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="flexor" material="cable" width="0.00048">
+      <site site="reel_tangent" />
+      <site site="outlet" />
+      <site site="in1" />
+      <site site="out1" />
+      <site site="S1_PASS" />
+      <site site="in2" />
+      <site site="out2" />
+      <site site="S2_PASS" />
+      <site site="in3" />
+      <site site="out3" />
+      <site site="anchor" />
+    </spatial>
+  </tendon>
+  <actuator>
+    <general name="pull_mm" tendon="flexor" gear="-1" ctrllimited="true" ctrlrange="0 35" forcelimited="true" forcerange="0 18" gainprm="4.0" biastype="affine" biasprm="-638.2 -4000 0" />
+  </actuator>
+</mujoco>

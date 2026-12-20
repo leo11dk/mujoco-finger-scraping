@@ -1,0 +1,103 @@
+{
+  "length_mm": [
+    45,
+    30,
+    25
+  ],
+  "width_mm": 17,
+  "thickness_mm": 11.2,
+  "mass_g": [
+    25,
+    18,
+    12
+  ],
+  "base_height_mm": 70,
+  "gravity_m_s2": 9.81,
+  "max_flexion_deg": [
+    75,
+    75,
+    75
+  ],
+  "damping_Nms_per_rad": [
+    0.006,
+    0.004,
+    0.0025
+  ],
+  "k_Nm_per_rad": [
+    0.18,
+    0.18,
+    0.18
+  ],
+  "soft_factor": 0.5,
+  "springref_deg": [
+    0,
+    0,
+    0
+  ],
+  "tendon": {
+    "reel_x_mm": -69,
+    "reel_radius_mm": 5.65,
+    "outlet_x_mm": -48,
+    "guide_distance_mm": 9.5,
+    "offset_mm": 9.5,
+    "station_x_mm": [
+      22.5,
+      60,
+      90.55
+    ],
+    "drive_stiffness_N_m": 4000,
+    "tension_limit_N": 18,
+    "max_pull_mm": 35
+  },
+  "rigid": {
+    "kp_Nm_per_rad": [
+      32,
+      24,
+      16
+    ],
+    "kd_Nms_per_rad": [
+      0.15,
+      0.065,
+      0.02
+    ],
+    "touch_fraction": 0.5384615384615384,
+    "tip_x_mm": [
+      69.5,
+      46
+    ],
+    "pitch_deg": [
+      68.0,
+      110.0
+    ],
+    "depth_mm": 0.15
+  },
+  "demo": {
+    "peak_mm": 24,
+    "rest_s": 0.4,
+    "pull_s": 2.6,
+    "hold_s": 0.6,
+    "release_s": 2.0,
+    "end_s": 0.4
+  },
+  "surface": {
+    "friction": 0.3,
+    "solref": [
+      0.006,
+      1
+    ],
+    "solimp": [
+      0.9,
+      0.98,
+      0.001
+    ],
+    "threshold_N": 0.02
+  },
+  "pad": {
+    "fillet_mm": 2.25,
+    "z_limits_mm": [
+      -12.8,
+      5.6
+    ]
+  },
+  "stiff_factor": 2
+}

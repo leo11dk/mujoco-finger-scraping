@@ -1,0 +1,37 @@
+{
+  "length_mm": [45, 30, 25],
+  "width_mm": 17,
+  "thickness_mm": 11.2,
+  "mass_g": [25, 18, 12],
+  "base_height_mm": 160,
+  "gravity_m_s2": 9.81,
+  "max_flexion_deg": [75, 75, 75],
+  "damping_Nms_per_rad": [0.006, 0.004, 0.0025],
+  "k_Nm_per_rad": [0.18, 0.18, 0.18],
+  "soft_factor": 0.5,
+  "springref_deg": [0, 0, 0],
+  "tendon": {
+    "reel_x_mm": -69,
+    "reel_radius_mm": 5.65,
+    "outlet_x_mm": -48,
+    "guide_distance_mm": 9.5,
+    "offset_mm": 9.5,
+    "station_x_mm": [22.5, 60, 90.55],
+    "drive_stiffness_N_m": 4000,
+    "tension_limit_N": 18,
+    "max_pull_mm": 35
+  },
+  "rigid": {
+    "kp_Nm_per_rad": [32, 24, 16],
+    "kd_Nms_per_rad": [0.15, 0.065, 0.020],
+    "target_deg": [35, 35, 35]
+  },
+  "demo": {
+    "peak_mm": 24,
+    "rest_s": 0.6,
+    "pull_s": 2,
+    "hold_s": 1.4,
+    "release_s": 2,
+    "end_s": 1
+  }
+}
